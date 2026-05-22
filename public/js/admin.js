@@ -177,7 +177,7 @@ function renderVisitorLineChart(trendData) {
     const yVal = paddingY + (i * (height - paddingY * 2) / divisions);
     const hitVal = Math.round(maxHits - (i * maxHits / divisions));
     grids += `
-      <line x1="${paddingX}" y1="${yVal}" x2="${width - paddingX}" y2="${yVal}" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+      <line x1="${paddingX}" y1="${yVal}" x2="${width - paddingX}" y2="${yVal}" stroke="rgba(0,0,0,0.08)" stroke-width="1"/>
       <text x="${paddingX - 10}" y="${yVal + 4}" fill="var(--text-muted)" font-size="9" text-anchor="end" font-family="var(--font-alt)">${hitVal}</text>
     `;
   }
@@ -191,23 +191,23 @@ function renderVisitorLineChart(trendData) {
     
     datesAxis += `
       <text x="${p.x}" y="${height - 10}" fill="var(--text-muted)" font-size="9" text-anchor="middle" font-family="var(--font-alt)">${shortDate}</text>
-      <circle cx="${p.x}" cy="${p.y}" r="4" fill="#F59E0B" stroke="#09070F" stroke-width="1.5" style="cursor:pointer;" title="${p.hits} hits"/>
+      <circle cx="${p.x}" cy="${p.y}" r="4" fill="var(--primary-gold)" stroke="var(--dark-bg)" stroke-width="1.5" style="cursor:pointer;" title="${p.hits} hits"/>
     `;
   });
 
   const svgString = `
     <svg viewBox="0 0 ${width} ${height}" width="100%" height="100%">
       <defs>
-        <!-- Glowing Saffron/Gold Line Gradient -->
+        <!-- Glowing Burgundy/Gold Line Gradient -->
         <linearGradient id="line-grad" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#D97706" />
-          <stop offset="100%" stop-color="#F59E0B" />
+          <stop offset="0%" stop-color="#7A0C1E" />
+          <stop offset="100%" stop-color="#D4AF37" />
         </linearGradient>
         
         <!-- Fading Area Under Gradient -->
         <linearGradient id="area-grad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#D97706" stop-opacity="0.3" />
-          <stop offset="100%" stop-color="#D97706" stop-opacity="0.0" />
+          <stop offset="0%" stop-color="#7A0C1E" stop-opacity="0.20" />
+          <stop offset="100%" stop-color="#7A0C1E" stop-opacity="0.0" />
         </linearGradient>
       </defs>
       
@@ -254,7 +254,7 @@ function renderDonationDonutChart(distribution) {
     return;
   }
 
-  const colors = ['#F59E0B', '#D97706', '#10B981', '#3B82F6']; // Amber, Saffron, Emerald, Blue
+  const colors = ['#7A0C1E', '#D4AF37', '#E6A100', '#A84C32']; // Burgundy, Antique Gold, Amber, Terracotta
   let currentOffset = 0;
   const radius = 60;
   const circumference = 2 * Math.PI * radius; // Approx 376.99
@@ -298,9 +298,9 @@ function renderDonationDonutChart(distribution) {
     <div style="display:flex; align-items:center; gap:1.5rem; width:100%; height:100%;">
       <div style="width: 150px; height: 150px;">
         <svg viewBox="0 0 200 200" width="100%" height="100%">
-          <circle cx="100" cy="100" r="${radius}" fill="transparent" stroke="rgba(255,255,255,0.02)" stroke-width="16"></circle>
+          <circle cx="100" cy="100" r="${radius}" fill="transparent" stroke="rgba(0,0,0,0.06)" stroke-width="16"></circle>
           ${donutSegments}
-          <text x="100" y="105" fill="#FFF" font-size="12" font-weight="700" text-anchor="middle" font-family="var(--font-display)">DONATIONS</text>
+          <text x="100" y="105" fill="var(--text-dark)" font-size="12" font-weight="700" text-anchor="middle" font-family="var(--font-display)">DONATIONS</text>
         </svg>
       </div>
       <div style="display:flex; flex-direction:column; gap:8px; flex:1;">

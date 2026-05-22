@@ -1,7 +1,10 @@
-/**
- * Mota Mandir API Verification Script
- * Boots the express app in-process and tests all key endpoints.
- */
+// Force mock database simulator for automated local testing
+process.env.FIREBASE_MOCK = 'true';
+process.env.FIREBASE_PROJECT_ID = '';
+process.env.FIREBASE_API_KEY = '';
+process.env.FIREBASE_CLIENT_EMAIL = '';
+process.env.FIREBASE_PRIVATE_KEY = '';
+
 
 const app = require('./api/index');
 const PORT = 3099;

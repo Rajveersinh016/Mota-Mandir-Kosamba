@@ -5,19 +5,19 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
 
 :root {
-  /* Color Palette Tokens */
-  --primary-saffron: #D97706;
-  --primary-gold: #F59E0B;
-  --accent-gold: #EAB308;
-  --dark-bg: #FFFBF0; /* Warm Light Cream */
-  --dark-card: rgba(255, 255, 255, 0.85); /* Light glassmorphic white card */
-  --glass-bg: rgba(255, 255, 255, 0.5);
-  --glass-card: rgba(255, 255, 255, 0.7);
-  --glass-border: rgba(217, 119, 6, 0.2); /* Saffron-tinted border */
-  --glass-border-light: rgba(217, 119, 6, 0.1);
-  --text-light: #2B251F; /* Dark charcoal default text */
-  --text-muted: #63584E; /* Warm brown secondary text */
-  --text-dark: #1A100B; /* Deepest accent brown for headings */
+  /* Color Palette Tokens - Divine Crimson & Antique Gold Redesign */
+  --primary-saffron: #7A0C1E; /* Majestic Deep Burgundy Crimson */
+  --primary-gold: #D4AF37; /* Royal Antique Gold */
+  --accent-gold: #E6A100; /* Warm Glowing Gold */
+  --dark-bg: #FAF6EE; /* Premium Warm Ivory Champagne Backdrop */
+  --dark-card: rgba(255, 255, 255, 0.92); /* Smooth Alabaster Glass Card */
+  --glass-bg: rgba(250, 246, 238, 0.65); /* Elegant Warm Alabaster Overlay */
+  --glass-card: rgba(255, 255, 255, 0.85); /* Smooth Ivory Glass Panel */
+  --glass-border: rgba(122, 12, 30, 0.18); /* Deep Burgundy Tinted Border */
+  --glass-border-light: rgba(122, 12, 30, 0.08); /* Ultra-Subtle Tinted Border */
+  --text-light: #2D1F1C; /* High-Legibility Espresso Charcoal Body Text */
+  --text-muted: #7C6C67; /* Soft Velvet Taupe Secondary Text */
+  --text-dark: #4A050D; /* Imperial Crimson Accent for Headers */
   
   /* Styling Tokens */
   --font-display: 'Cinzel', serif;
@@ -27,9 +27,9 @@
   --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   --transition-fast: all 0.2s ease;
   
-  --glow-shadow: 0 8px 30px rgba(217, 119, 6, 0.12);
-  --glow-shadow-saffron: 0 8px 35px rgba(217, 119, 6, 0.2);
-  --card-shadow: 0 15px 35px rgba(43, 37, 31, 0.08);
+  --glow-shadow: 0 8px 30px rgba(122, 12, 30, 0.08);
+  --glow-shadow-saffron: 0 8px 35px rgba(122, 12, 30, 0.16);
+  --card-shadow: 0 15px 35px rgba(74, 5, 13, 0.06);
 }
 
 /* Base Configuration */
@@ -442,14 +442,14 @@ p {
   transition: var(--transition-smooth);
   border: none;
   background: linear-gradient(135deg, var(--primary-saffron), var(--primary-gold));
-  color: #000;
+  color: #FFF; /* High contrast white text on divine gradient */
   box-shadow: var(--glow-shadow);
   text-align: center;
 }
 
 .btn-primary:hover {
   transform: translateY(-3px);
-  box-shadow: 0 0 30px rgba(245, 158, 11, 0.65);
+  box-shadow: 0 10px 25px rgba(122, 12, 30, 0.25); /* Elegant burgundy glow shadow */
 }
 
 .btn-secondary {
