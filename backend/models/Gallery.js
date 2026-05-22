@@ -1,29 +1,13 @@
-const mongoose = require('mongoose');
+const FirestoreModel = require('../config/firestoreModel');
 
-const GallerySchema = new mongoose.Schema({
-  title: {
-    type: String,
-    required: [true, 'Please add a gallery item title'],
-    trim: true,
-  },
-  category: {
-    type: String,
-    default: 'Festivals',
-    trim: true,
-  },
-  mediaType: {
-    type: String,
-    enum: ['image', 'video'],
-    default: 'image',
-  },
-  url: {
-    type: String,
-    required: [true, 'Please provide the media file URL'],
-  },
-  createdAt: {
-    type: Date,
-    default: Date.now,
-  },
-});
+const schema = {
+  title: { type: String },
+  category: { type: String, default: 'Festivals' },
+  mediaType: { type: String, default: 'image' },
+  url: { type: String },
+  createdAt: { type: Date, default: () => new Date() }
+};
 
-module.exports = mongoose.model('Gallery', GallerySchema);
+const Gallery = new FirestoreModel('gallery', schema);
+
+module.exports = Gallery;

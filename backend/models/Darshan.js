@@ -1,33 +1,14 @@
-const mongoose = require('mongoose');
+const FirestoreModel = require('../config/firestoreModel');
 
-const DarshanSchema = new mongoose.Schema({
-  date: {
-    type: String, // Format: YYYY-MM-DD
-    required: true,
-    unique: true,
-  },
-  imageUrl: {
-    type: String,
-    required: [true, 'Please provide the daily darshan image URL'],
-  },
-  quote: {
-    type: String,
-    required: [true, 'Please provide a daily spiritual quote or verse'],
-    trim: true,
-  },
-  prasadDescription: {
-    type: String,
-    default: 'Makhana & Dry Fruits Panchamrit',
-    trim: true,
-  },
-  likes: {
-    type: Number,
-    default: 0,
-  },
-  createdAt: {
-    type: Date,
-    default: Date.now,
-  },
-});
+const schema = {
+  date: { type: String },
+  imageUrl: { type: String },
+  quote: { type: String },
+  prasadDescription: { type: String, default: 'Makhana & Dry Fruits Panchamrit' },
+  likes: { type: Number, default: 0 },
+  createdAt: { type: Date, default: () => new Date() }
+};
 
-module.exports = mongoose.model('Darshan', DarshanSchema);
+const Darshan = new FirestoreModel('darshans', schema);
+
+module.exports = Darshan;

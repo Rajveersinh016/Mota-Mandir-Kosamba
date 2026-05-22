@@ -4,7 +4,6 @@ const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const dotenv = require('dotenv');
 const path = require('path');
-const connectDB = require('../backend/config/db');
 
 // Load environment variables
 dotenv.config();
@@ -30,16 +29,11 @@ const apiLimiter = rateLimit({
 });
 app.use('/api/', apiLimiter);
 
-// Database Connection
-const mongoose = require('mongoose');
+// Database Seeding Middleware
 let isSeeded = false;
 app.use(async (req, res, next) => {
   try {
-    if (mongoose.connection.readyState !== 1) {
-      await connectDB();
-    }
-    
-    if (mongoose.connection.readyState === 1 && !isSeeded) {
+    if (!isSeeded) {
       // Dynamic Database Seeding: Create default admin if no administrators exist
       const Admin = require('../backend/models/Admin');
       const adminExists = await Admin.findOne({});
@@ -62,14 +56,14 @@ app.use(async (req, res, next) => {
           title: 'Live Daily Aarti & Bhakti Satsang',
           description: 'Tune in online to the daily spiritual morning prayers and evening aarti services live from the temple complex.',
           isActive: false,
-          thumbnail: '/public/assets/images/default-live.jpg',
+          thumbnail: '/assets/images/default-live.jpg',
         });
         console.log('Seeded initial LiveStream stream profile.');
       }
       isSeeded = true;
     }
   } catch (err) {
-    console.error('Failed to initialize database connection/seeding:', err.message);
+    console.error('Failed to initialize database seeding:', err.message);
   }
   next();
 });

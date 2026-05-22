@@ -1,22 +1,12 @@
-const mongoose = require('mongoose');
+const FirestoreModel = require('../config/firestoreModel');
 
-const VisitorSchema = new mongoose.Schema({
-  ipAddress: {
-    type: String,
-    default: 'unknown',
-  },
-  userAgent: {
-    type: String,
-    default: 'unknown',
-  },
-  path: {
-    type: String,
-    default: '/',
-  },
-  createdAt: {
-    type: Date,
-    default: Date.now,
-  },
-});
+const schema = {
+  ipAddress: { type: String, default: 'unknown' },
+  userAgent: { type: String, default: 'unknown' },
+  path: { type: String, default: '/' },
+  createdAt: { type: Date, default: () => new Date() }
+};
 
-module.exports = mongoose.model('Visitor', VisitorSchema);
+const Visitor = new FirestoreModel('visitors', schema);
+
+module.exports = Visitor;

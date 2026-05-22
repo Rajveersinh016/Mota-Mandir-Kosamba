@@ -1,21 +1,45 @@
-const mongoose = require('mongoose');
+const admin = require('firebase-admin');
+const dotenv = require('dotenv');
+dotenv.config();
 
-const connectDB = async () => {
-  try {
-    const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/mota-mandir';
-    const conn = await mongoose.connect(uri, {
-      serverSelectionTimeoutMS: 5000,
-    });
-    console.log(`MongoDB Connected: ${conn.connection.host}`);
-    return conn;
-  } catch (error) {
-    console.error(`MongoDB Connection Error: ${error.message}`);
-    // If in development mode, we can log and continue or exit,
-    // but in serverless we shouldn't kill the process immediately to let other requests execute.
-    if (process.env.NODE_ENV === 'development') {
-      console.warn('Continuing execution without active MongoDB connection (check if MongoDB is running locally).');
+let db = null;
+let isFirebaseReal = false;
+
+// Attempt to initialize Firebase Admin SDK
+try {
+  const privateKey = process.env.FIREBASE_PRIVATE_KEY 
+    ? process.env.FIREBASE_PRIVATE_KEY.replace(/\\n/g, '\n')
+    : undefined;
+
+  if (process.env.FIREBASE_PROJECT_ID && process.env.FIREBASE_CLIENT_EMAIL && privateKey) {
+    if (!admin.apps.length) {
+      admin.initializeApp({
+        credential: admin.credential.cert({
+          projectId: process.env.FIREBASE_PROJECT_ID,
+          clientEmail: process.env.FIREBASE_CLIENT_EMAIL,
+          privateKey: privateKey,
+        }),
+      });
     }
+    db = admin.firestore();
+    isFirebaseReal = true;
+    console.log('Firebase Admin SDK Initialized. Connected to Firestore.');
+  } else {
+    console.warn('WARNING: Firebase environment variables (FIREBASE_PROJECT_ID, FIREBASE_CLIENT_EMAIL, FIREBASE_PRIVATE_KEY) are not set.');
+    console.warn('Falling back to built-in in-memory Firestore database simulator.');
   }
+} catch (error) {
+  console.error('Firebase Admin SDK Initialization Error:', error.message);
+  console.warn('Falling back to built-in in-memory Firestore database simulator.');
+}
+
+// Global In-memory Database Store
+const mockDb = {
+  collections: {}
 };
 
-module.exports = connectDB;
+module.exports = {
+  db,
+  isFirebaseReal,
+  mockDb
+};

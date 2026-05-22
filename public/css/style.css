@@ -9,15 +9,15 @@
   --primary-saffron: #D97706;
   --primary-gold: #F59E0B;
   --accent-gold: #EAB308;
-  --dark-bg: #09070F;
-  --dark-card: rgba(18, 14, 28, 0.65);
-  --glass-bg: rgba(255, 255, 255, 0.03);
-  --glass-card: rgba(255, 255, 255, 0.05);
-  --glass-border: rgba(245, 158, 11, 0.15);
-  --glass-border-light: rgba(255, 255, 255, 0.08);
-  --text-light: #FFFBEB;
-  --text-muted: #D1D5DB;
-  --text-dark: #1F2937;
+  --dark-bg: #FFFBF0; /* Warm Light Cream */
+  --dark-card: rgba(255, 255, 255, 0.85); /* Light glassmorphic white card */
+  --glass-bg: rgba(255, 255, 255, 0.5);
+  --glass-card: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(217, 119, 6, 0.2); /* Saffron-tinted border */
+  --glass-border-light: rgba(217, 119, 6, 0.1);
+  --text-light: #2B251F; /* Dark charcoal default text */
+  --text-muted: #63584E; /* Warm brown secondary text */
+  --text-dark: #1A100B; /* Deepest accent brown for headings */
   
   /* Styling Tokens */
   --font-display: 'Cinzel', serif;
@@ -27,9 +27,9 @@
   --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   --transition-fast: all 0.2s ease;
   
-  --glow-shadow: 0 0 20px rgba(245, 158, 11, 0.35);
-  --glow-shadow-saffron: 0 0 25px rgba(217, 119, 6, 0.5);
-  --card-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  --glow-shadow: 0 8px 30px rgba(217, 119, 6, 0.12);
+  --glow-shadow-saffron: 0 8px 35px rgba(217, 119, 6, 0.2);
+  --card-shadow: 0 15px 35px rgba(43, 37, 31, 0.08);
 }
 
 /* Base Configuration */
@@ -60,7 +60,7 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--dark-bg);
+  background: #F5EFEB;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -76,7 +76,7 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
   letter-spacing: 1px;
-  color: #FFF;
+  color: var(--text-dark);
   font-weight: 700;
 }
 
@@ -131,7 +131,7 @@ p {
   left: 0;
   width: 100%;
   z-index: 1000;
-  background: rgba(9, 7, 15, 0.7);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(15px);
   border-bottom: 1px solid var(--glass-border);
   transition: var(--transition-smooth);
@@ -139,8 +139,8 @@ p {
 
 .navbar.scrolled {
   padding: 0.5rem 0;
-  background: rgba(9, 7, 15, 0.95);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 4px 20px rgba(43, 37, 31, 0.06);
 }
 
 .nav-container {
@@ -160,8 +160,8 @@ p {
   font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 900;
-  color: #FFF;
-  text-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+  color: var(--text-dark);
+  text-shadow: none;
 }
 
 .nav-logo span {
@@ -247,7 +247,7 @@ p {
   display: block;
   width: 25px;
   height: 3px;
-  background-color: #FFF;
+  background-color: var(--text-dark);
   margin: 5px 0;
   transition: var(--transition-fast);
 }
@@ -256,7 +256,7 @@ p {
 .footer {
   position: relative;
   z-index: 10;
-  background: #050409;
+  background: #FAF5EB; /* Light Warm Saffron Cream */
   border-top: 1px solid var(--glass-border);
   padding: 5rem 2rem 2rem;
   margin-top: 5rem;
@@ -296,16 +296,16 @@ p {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--glass-card);
+  background: rgba(255, 255, 255, 0.8);
   border: 1px solid var(--glass-border);
-  color: var(--primary-gold);
+  color: var(--primary-saffron);
   transition: var(--transition-fast);
   text-decoration: none;
 }
 
 .footer-socials a:hover {
   background: var(--primary-saffron);
-  color: #000;
+  color: #FFF;
   transform: translateY(-3px);
 }
 
@@ -354,7 +354,7 @@ p {
 }
 
 .footer-timings strong {
-  color: #FFF;
+  color: var(--text-dark);
 }
 
 .footer-newsletter h4 {
@@ -383,8 +383,8 @@ p {
   padding: 0.8rem 1.2rem;
   border-radius: 50px 0 0 50px;
   border: 1px solid var(--glass-border);
-  background: rgba(9, 7, 15, 0.6);
-  color: #FFF;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--text-dark);
   font-family: var(--font-alt);
 }
 
@@ -462,15 +462,16 @@ p {
   letter-spacing: 0.5px;
   cursor: pointer;
   transition: var(--transition-smooth);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.8);
   border: 1px solid var(--glass-border);
-  color: #FFF;
+  color: var(--text-light);
   text-align: center;
 }
 
 .btn-secondary:hover {
-  background: var(--glass-card);
-  border-color: var(--primary-gold);
+  background: rgba(255, 255, 255, 1);
+  border-color: var(--primary-saffron);
+  color: var(--primary-saffron);
   transform: translateY(-3px);
   box-shadow: var(--glow-shadow);
 }
@@ -484,7 +485,7 @@ p {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: rgba(9, 7, 15, 0.8);
+  background: rgba(255, 255, 255, 0.9);
   border: 1px solid var(--glass-border);
   padding: 10px 18px;
   border-radius: 50px;
@@ -521,18 +522,18 @@ p {
   font-family: var(--font-alt);
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--text-light);
+  color: var(--text-dark);
   letter-spacing: 0.5px;
 }
 
 /* Glowing Pulse Bulletins / Announcement Slider Bar */
 .announcement-bar {
-  background: linear-gradient(90deg, #78350F, #92400E, #78350F);
-  color: #FFF;
+  background: linear-gradient(90deg, #FDF4E3, #FFFBEB, #FDF4E3);
+  color: var(--text-dark);
   padding: 8px 0;
   font-size: 0.85rem;
   font-family: var(--font-alt);
-  border-bottom: 1px solid rgba(245, 158, 11, 0.35);
+  border-bottom: 1px solid rgba(217, 119, 6, 0.2);
   position: relative;
   z-index: 1001;
   overflow: hidden;
@@ -573,7 +574,7 @@ p {
 .page-header {
   padding: 10rem 2rem 4rem;
   text-align: center;
-  background: linear-gradient(180deg, rgba(217, 119, 6, 0.1) 0%, rgba(9, 7, 15, 0) 100%);
+  background: linear-gradient(180deg, rgba(217, 119, 6, 0.08) 0%, rgba(255, 255, 255, 0) 100%);
   position: relative;
   z-index: 10;
 }
@@ -581,8 +582,8 @@ p {
 .page-header h1 {
   font-size: 3.5rem;
   margin-bottom: 1rem;
-  text-shadow: 0 5px 15px rgba(0,0,0,0.5);
-  background: linear-gradient(to bottom, #FFF 40%, var(--primary-gold) 100%);
+  text-shadow: none;
+  background: linear-gradient(to bottom, var(--text-dark) 40%, var(--primary-saffron) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -601,7 +602,7 @@ p {
 
 .section-title h2 {
   font-size: 2.8rem;
-  background: linear-gradient(to bottom, #FFF 40%, var(--primary-gold) 100%);
+  background: linear-gradient(to bottom, var(--text-dark) 40%, var(--primary-saffron) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
@@ -648,7 +649,7 @@ p {
     right: -100%;
     width: 80%;
     height: 100vh;
-    background: rgba(9, 7, 15, 0.98);
+    background: rgba(255, 255, 255, 0.98);
     backdrop-filter: blur(25px);
     border-left: 1px solid var(--glass-border);
     flex-direction: column;

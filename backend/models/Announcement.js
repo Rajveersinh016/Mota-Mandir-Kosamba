@@ -1,24 +1,12 @@
-const mongoose = require('mongoose');
+const FirestoreModel = require('../config/firestoreModel');
 
-const AnnouncementSchema = new mongoose.Schema({
-  text: {
-    type: String,
-    required: [true, 'Please provide the announcement text'],
-    trim: true,
-  },
-  priority: {
-    type: String,
-    enum: ['low', 'medium', 'high'],
-    default: 'medium',
-  },
-  isActive: {
-    type: Boolean,
-    default: true,
-  },
-  createdAt: {
-    type: Date,
-    default: Date.now,
-  },
-});
+const schema = {
+  text: { type: String },
+  priority: { type: String, default: 'medium' },
+  isActive: { type: Boolean, default: true },
+  createdAt: { type: Date, default: () => new Date() }
+};
 
-module.exports = mongoose.model('Announcement', AnnouncementSchema);
+const Announcement = new FirestoreModel('announcements', schema);
+
+module.exports = Announcement;

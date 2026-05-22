@@ -1,38 +1,23 @@
-const mongoose = require('mongoose');
+const FirestoreModel = require('../config/firestoreModel');
 
-const LiveStreamSchema = new mongoose.Schema({
-  youtubeUrl: {
-    type: String,
-    required: [true, 'Please add a YouTube Live URL'],
-    trim: true,
-  },
-  title: {
-    type: String,
-    default: 'Live Daily Aarti & Satsang',
-    trim: true,
-  },
-  description: {
-    type: String,
-    trim: true,
-  },
-  isActive: {
-    type: Boolean,
-    default: false,
-  },
-  thumbnail: {
-    type: String,
-    default: '',
-  },
-  updatedAt: {
-    type: Date,
-    default: Date.now,
-  },
-});
+const schema = {
+  youtubeUrl: { type: String },
+  title: { type: String, default: 'Live Daily Aarti & Satsang' },
+  description: { type: String },
+  isActive: { type: Boolean, default: false },
+  thumbnail: { type: String, default: '' },
+  updatedAt: { type: Date, default: () => new Date() }
+};
 
-// Update the updatedAt field on save
-LiveStreamSchema.pre('save', function (next) {
-  this.updatedAt = Date.now();
-  next();
-});
+const preHooks = {
+  save: [
+    async function (next) {
+      this.updatedAt = new Date();
+      next();
+    }
+  ]
+};
 
-module.exports = mongoose.model('LiveStream', LiveStreamSchema);
+const LiveStream = new FirestoreModel('livestreams', schema, { preHooks });
+
+module.exports = LiveStream;
