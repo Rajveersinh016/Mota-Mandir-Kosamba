@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devotional Gallery — Visual Glories of Shri Mota Mandir</title>
+  <meta name="description" content="Witness the visual glories, majestic shringar, social welfare missions, holy gaushala work, and dynamic festival celebrations at Shri Mota Mandir.">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+
+  <!-- Glassmorphic Header Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/index.html" class="nav-logo">
+        <svg width="32" height="32" viewBox="0 0 24 24">
+          <path d="M12 2L2 22h20L12 2zm0 4l6.5 13h-13L12 6zm-1 8h2v2h-2v-2zm0-4h2v3h-2v-3z"/>
+        </svg>
+        MOTA <span>MANDIR</span>
+      </a>
+      
+      <button class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      
+      <ul class="nav-links">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/live.html">Live Aarti</a></li>
+        <li><a href="/darshan.html">Daily Darshan</a></li>
+        <li><a href="/events.html">Festivals</a></li>
+        <li><a href="/gallery.html" class="active">Gallery</a></li>
+        <li><a href="/volunteer.html">Seva Registration</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/donate.html" class="nav-cta">Donate Now</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Cinematic Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <h1>Spiritual Visuals</h1>
+      <p>A window to the divine. Witness glorious celebrations, daily deity decorations (Shringar), gaushala services, and charitable actions.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <!-- Gallery Category Filter Tabs -->
+    <div class="gallery-filters" id="filters-wrapper">
+      <button class="filter-btn active" data-category="All">All Glories</button>
+      <button class="filter-btn" data-category="Festivals">Festivals</button>
+      <button class="filter-btn" data-category="Shringar">Deity Shringar</button>
+      <button class="filter-btn" data-category="Social Work">Social Service</button>
+      <button class="filter-btn" data-category="Gau Seva">Gau Seva</button>
+    </div>
+
+    <!-- Masonry Gallery Grid -->
+    <div class="gallery-grid" id="gallery-masonry-box">
+      <!-- Seeded gorgeous static fallbacks for instant initial layout. Replaced dynamically if db is active -->
+      
+      <div class="gallery-item" data-category="Shringar">
+        <img src="https://images.unsplash.com/photo-1608976328267-e673d3ec06ce?auto=format&fit=crop&w=600&q=80" alt="Glorious Krishna Murti Decoration">
+        <div class="gallery-overlay">
+          <h3 class="gallery-title">Daily Golden Shringar</h3>
+          <span class="gallery-cat">Deity Shringar</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="Gau Seva">
+        <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=600&q=80" alt="Tending ashram cows">
+        <div class="gallery-overlay">
+          <h3 class="gallery-title">Morning Ashram Gau Seva</h3>
+          <span class="gallery-cat">Gau Seva</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="Festivals">
+        <img src="https://images.unsplash.com/photo-1561361513-2d000a50f0db?auto=format&fit=crop&w=600&q=80" alt="Holy Deepawali Lamps">
+        <div class="gallery-overlay">
+          <h3 class="gallery-title">Holy Deepotsav Evening</h3>
+          <span class="gallery-cat">Festivals</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="Social Work">
+        <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=600&q=80" alt="Feeding poor children Annadan prasad">
+        <div class="gallery-overlay">
+          <h3 class="gallery-title">Free Daily Annadan Prasad</h3>
+          <span class="gallery-cat">Social Service</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="Shringar">
+        <img src="https://images.unsplash.com/photo-1609137144814-7d526732efde?auto=format&fit=crop&w=600&q=80" alt="Pujas Offering flowers">
+        <div class="gallery-overlay">
+          <h3 class="gallery-title">Abhishek Flower Strewing</h3>
+          <span class="gallery-cat">Deity Shringar</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" data-category="Festivals">
+        <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=600&q=80" alt="Sacred River Temple Sunrise">
+        <div class="gallery-overlay">
+          <h3 class="gallery-title">Sunrise Temple Sanctuary</h3>
+          <span class="gallery-cat">Festivals</span>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Premium Interactive Lightbox Modal -->
+  <div class="lightbox" id="gallery-lightbox">
+    <div class="lightbox-content">
+      <button class="lightbox-close" id="lightbox-close-btn">&times;</button>
+      <img id="lightbox-img" src="" alt="Fullscreen Lightbox Image">
+      <video id="lightbox-video" src="" controls style="display:none;"></video>
+    </div>
+  </div>
+
+  <!-- Majestic Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3>MOTA <span>MANDIR</span></h3>
+        <p>A serene sacred refuge devoted to preservation, community service, spiritual learning, and the glorious live adoration of the infinite Divine.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="YouTube">YT</a>
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="WhatsApp">WA</a>
+        </div>
+      </div>
+      
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/about.html">About Temple</a></li>
+          <li><a href="/live.html">Live Aarti</a></li>
+          <li><a href="/donate.html">Offer Seva</a></li>
+          <li><a href="/events.html">Holy Calendar</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Spiritual Programs</h4>
+        <ul>
+          <li><a href="/darshan.html">Daily Darshan</a></li>
+          <li><a href="/volunteer.html">Seva Registration</a></li>
+          <li><a href="/gallery.html">Media Gallery</a></li>
+          <li><a href="/contact.html">Temple Contact</a></li>
+          <li><a href="/admin/index.html">Admin Login</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>Stay Connected</h4>
+        <p>Subscribe to receive holy updates, festive calendars, and special notices directly.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed to holy updates!'); this.reset();">
+          <input type="email" placeholder="Your Email Address" required>
+          <button type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2026 Shri Mota Mandir Trust. All Spiritual Rights Reserved.</p>
+      <p>Cinematic Design with Pure Saffron Devotion</p>
+    </div>
+  </footer>
+
+  <!-- Core Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/core.js"></script>
+
+  <!-- Gallery Interactive Controller -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const filters = document.getElementById('filters-wrapper');
+      const masonry = document.getElementById('gallery-masonry-box');
+      const lightbox = document.getElementById('gallery-lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxVideo = document.getElementById('lightbox-video');
+      const closeBtn = document.getElementById('lightbox-close-btn');
+
+      // 1. Fetch gallery items on load from Database
+      function loadGallery(cat) {
+        API.getGallery(cat === 'All' ? null : cat).then(res => {
+          if (res.success && res.data.length > 0) {
+            masonry.innerHTML = '';
+            
+            res.data.forEach(item => {
+              const el = document.createElement('div');
+              el.className = 'gallery-item';
+              el.setAttribute('data-category', item.category);
+              
+              if (item.mediaType === 'video') {
+                el.innerHTML = `
+                  <video src="${item.url}" muted loop playsinline></video>
+                  <div class="gallery-overlay">
+                    <h3 class="gallery-title">${item.title}</h3>
+                    <span class="gallery-cat">${item.category} (Video)</span>
+                  </div>
+                `;
+              } else {
+                el.innerHTML = `
+                  <img src="${item.url}" alt="${item.title}" loading="lazy">
+                  <div class="gallery-overlay">
+                    <h3 class="gallery-title">${item.title}</h3>
+                    <span class="gallery-cat">${item.category}</span>
+                  </div>
+                `;
+              }
+              
+              // Register direct click triggers to launch Lightbox
+              el.addEventListener('click', () => {
+                openLightbox(item.mediaType, item.url);
+              });
+
+              // Add hover play triggers for video items to keep page animated
+              if (item.mediaType === 'video') {
+                const vid = el.querySelector('video');
+                el.addEventListener('mouseenter', () => vid.play());
+                el.addEventListener('mouseleave', () => { vid.pause(); vid.currentTime = 0; });
+              }
+
+              masonry.appendChild(el);
+            });
+          } else {
+            // Re-apply triggers to existing static content in case database query returns empty
+            document.querySelectorAll('.gallery-item').forEach(el => {
+              el.addEventListener('click', () => {
+                const img = el.querySelector('img');
+                const vid = el.querySelector('video');
+                if (img) openLightbox('image', img.src);
+                if (vid) openLightbox('video', vid.src);
+              });
+            });
+          }
+        });
+      }
+
+      // Initial Load
+      loadGallery('All');
+
+      // 2. Filter tabs click interactions
+      filters.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          filters.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          
+          const cat = btn.getAttribute('data-category');
+          loadGallery(cat);
+        });
+      });
+
+      // 3. Lightbox launch actions
+      function openLightbox(type, url) {
+        if (type === 'video') {
+          lightboxImg.style.display = 'none';
+          lightboxVideo.style.display = 'block';
+          lightboxVideo.src = url;
+          lightboxVideo.play();
+        } else {
+          lightboxVideo.style.display = 'none';
+          lightboxVideo.pause();
+          lightboxImg.style.display = 'block';
+          lightboxImg.src = url;
+        }
+        
+        lightbox.classList.add('active');
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('active');
+        lightboxVideo.pause();
+        lightboxVideo.src = '';
+        lightboxImg.src = '';
+      }
+
+      closeBtn.addEventListener('click', closeLightbox);
+      
+      // Close on clicking backdrop
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      // Escape key to close
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+      });
+    });
+  </script>
+</body>
+</html>

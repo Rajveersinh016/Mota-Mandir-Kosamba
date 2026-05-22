@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seva Registration — Volunteer at Shri Mota Mandir</title>
+  <meta name="description" content="Join our sacred volunteer corps. Contribute Seva in cow protective shelters, crowd logistics, temple libraries, or satvik food distribution.">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+
+  <!-- Glassmorphic Header Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/index.html" class="nav-logo">
+        <svg width="32" height="32" viewBox="0 0 24 24">
+          <path d="M12 2L2 22h20L12 2zm0 4l6.5 13h-13L12 6zm-1 8h2v2h-2v-2zm0-4h2v3h-2v-3z"/>
+        </svg>
+        MOTA <span>MANDIR</span>
+      </a>
+      
+      <button class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      
+      <ul class="nav-links">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/live.html">Live Aarti</a></li>
+        <li><a href="/darshan.html">Daily Darshan</a></li>
+        <li><a href="/events.html">Festivals</a></li>
+        <li><a href="/gallery.html">Gallery</a></li>
+        <li><a href="/volunteer.html" class="active">Seva Registration</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/donate.html" class="nav-cta">Donate Now</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Cinematic Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <h1>Spiritual Voluntarism</h1>
+      <p>Offer your hands in physical service. Experience the divine joy of direct contribution through active, selfless Seva operations.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <!-- Registration Form layouts -->
+    <div class="donate-grid">
+      
+      <!-- Seva Options Column -->
+      <div>
+        <h2 style="font-family:var(--font-display); font-size:1.8rem; margin-bottom:1.5rem; color:var(--primary-gold);">Available Seva Contributions</h2>
+        <div class="contact-info-list">
+          
+          <div class="glass-panel contact-item" style="padding:1.5rem;">
+            <div class="contact-icon">🐄</div>
+            <div class="contact-text">
+              <h3>Ashram Gau Seva</h3>
+              <p>Tending to cattle shelters, brushing cows, dispersing green fodder, and sanitizing barn walkways daily.</p>
+            </div>
+          </div>
+          
+          <div class="glass-panel contact-item" style="padding:1.5rem;">
+            <div class="contact-icon">🍲</div>
+            <div class="contact-text">
+              <h3>Annadan Prasad Operations</h3>
+              <p>Assisting high-volume satvik cooking, cleaning massive serving vessels, and distributing hot meals to visiting crowds.</p>
+            </div>
+          </div>
+
+          <div class="glass-panel contact-item" style="padding:1.5rem;">
+            <div class="contact-icon">📿</div>
+            <div class="contact-text">
+              <h3>Festival Crowd Logistics</h3>
+              <p>Guiding queues, managing holy Prasad bag dispersal, assisting elder travelers, and arranging puja visual placements.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Registration Form Card -->
+      <div class="glass-panel">
+        <h2 style="font-family:var(--font-display); font-size:1.8rem; margin-bottom:2rem; color:var(--primary-gold);">Register for Seva</h2>
+        
+        <form class="donate-form-box" id="seva-registration-form">
+          <div class="form-group">
+            <label for="vol-name">Full Name</label>
+            <input type="text" id="vol-name" placeholder="E.g. Rajesh Kumar" required>
+          </div>
+
+          <div class="form-group font-alt" style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;">
+            <div class="form-group">
+              <label for="vol-email">Email Address</label>
+              <input type="email" id="vol-email" placeholder="E.g. rajesh@gmail.com" required>
+            </div>
+            <div class="form-group">
+              <label for="vol-phone">Phone Number</label>
+              <input type="tel" id="vol-phone" placeholder="E.g. +91 98765 43210" required>
+            </div>
+          </div>
+
+          <div class="form-group font-alt" style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;">
+            <div class="form-group">
+              <label for="vol-interest">Seva Interest Area</label>
+              <select id="vol-interest" required style="background: rgba(9, 7, 15, 0.6); color:#FFF; border: 1px solid var(--glass-border); padding: 0.8rem 1.2rem; border-radius: 8px;">
+                <option value="Gau Seva">Ashram Gau Seva</option>
+                <option value="Annadan Prasad">Annadan Prasad Distribution</option>
+                <option value="Festival Operations">Festival Crowd Logistics</option>
+                <option value="Vedic Library">Holy Library Management</option>
+                <option value="Administrative">Office / General Help</option>
+              </select>
+            </div>
+            
+            <div class="form-group">
+              <label for="vol-availability">Time Availability</label>
+              <select id="vol-availability" required style="background: rgba(9, 7, 15, 0.6); color:#FFF; border: 1px solid var(--glass-border); padding: 0.8rem 1.2rem; border-radius: 8px;">
+                <option value="Weekends Only">Weekends Only</option>
+                <option value="Daily Service">Daily Service</option>
+                <option value="Festivals Only">Festivals Only</option>
+                <option value="Evening Shifts">Evening Shifts</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top: 1.5rem;">
+            <button type="submit" class="btn-primary" style="width:100%;">Submit Seva Application</button>
+          </div>
+        </form>
+
+        <!-- Dynamic Success message -->
+        <div id="seva-success-box" class="glass-panel" style="display:none; text-align:center; padding:2rem; border-color:#10B981; margin-top:1.5rem;">
+          <span style="font-size:3rem; display:block; color:#10B981;">🌸</span>
+          <h3 style="color:#10B981; margin:1rem 0;">Seva Confirmed!</h3>
+          <p style="font-size:0.9rem;" id="seva-success-text">Application successfully captured. Our coordinators will reach you shortly on email.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Majestic Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3>MOTA <span>MANDIR</span></h3>
+        <p>A serene sacred refuge devoted to preservation, community service, spiritual learning, and the glorious live adoration of the infinite Divine.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="YouTube">YT</a>
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="WhatsApp">WA</a>
+        </div>
+      </div>
+      
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/about.html">About Temple</a></li>
+          <li><a href="/live.html">Live Aarti</a></li>
+          <li><a href="/donate.html">Offer Seva</a></li>
+          <li><a href="/events.html">Holy Calendar</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Spiritual Programs</h4>
+        <ul>
+          <li><a href="/darshan.html">Daily Darshan</a></li>
+          <li><a href="/volunteer.html">Seva Registration</a></li>
+          <li><a href="/gallery.html">Media Gallery</a></li>
+          <li><a href="/contact.html">Temple Contact</a></li>
+          <li><a href="/admin/index.html">Admin Login</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>Stay Connected</h4>
+        <p>Subscribe to receive holy updates, festive calendars, and special notices directly.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed to holy updates!'); this.reset();">
+          <input type="email" placeholder="Your Email Address" required>
+          <button type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2026 Shri Mota Mandir Trust. All Spiritual Rights Reserved.</p>
+      <p>Cinematic Design with Pure Saffron Devotion</p>
+    </div>
+  </footer>
+
+  <!-- Core Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/core.js"></script>
+  
+  <!-- Volunteer Submit controller -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('seva-registration-form');
+      const successBox = document.getElementById('seva-success-box');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const data = {
+          fullName: document.getElementById('vol-name').value,
+          email: document.getElementById('vol-email').value,
+          phone: document.getElementById('vol-phone').value,
+          sevaInterest: document.getElementById('vol-interest').value,
+          availability: document.getElementById('vol-availability').value
+        };
+
+        API.registerVolunteer(data).then(res => {
+          if (res.success) {
+            form.style.display = 'none';
+            document.getElementById('seva-success-text').innerText = res.message;
+            successBox.style.display = 'block';
+          } else {
+            alert('Failed to register seva: ' + res.message);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

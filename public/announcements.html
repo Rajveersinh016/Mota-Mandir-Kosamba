@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Announcements — Temple Notice Board of Shri Mota Mandir</title>
+  <meta name="description" content="Stay informed. Access official announcements, special notices, festival timing changes, and temple administrative bulletins.">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+
+  <!-- Glassmorphic Header Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/index.html" class="nav-logo">
+        <svg width="32" height="32" viewBox="0 0 24 24">
+          <path d="M12 2L2 22h20L12 2zm0 4l6.5 13h-13L12 6zm-1 8h2v2h-2v-2zm0-4h2v3h-2v-3z"/>
+        </svg>
+        MOTA <span>MANDIR</span>
+      </a>
+      
+      <button class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      
+      <ul class="nav-links">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/live.html">Live Aarti</a></li>
+        <li><a href="/darshan.html">Daily Darshan</a></li>
+        <li><a href="/events.html">Festivals</a></li>
+        <li><a href="/gallery.html">Gallery</a></li>
+        <li><a href="/volunteer.html">Seva Registration</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/donate.html" class="nav-cta">Donate Now</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Cinematic Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <h1>Sacred Bulletins</h1>
+      <p>Stay informed about operational hours, special festivals schedules, gau shelter reports, and official notices from the temple board.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <!-- Notices Layout Block -->
+    <div class="notices-layout" id="notice-board-container">
+      
+      <!-- Loaded dynamically. Static placeholders presented for immediate visual feedback -->
+      <div class="glass-panel notice-card">
+        <div class="notice-badge high">High Priority</div>
+        <div class="notice-info">
+          <p style="font-size:1.1rem; color:#FFF; line-height:1.5;">Temple visiting hours adjusted for upcoming solar eclipse. The main sanctum will remain closed from 02:00 PM to 06:30 PM. Sandhya Aarti will commence at 07:00 PM instead.</p>
+          <div class="notice-time">Posted on: May 20, 2026 ✦ Temple Board</div>
+        </div>
+      </div>
+
+      <div class="glass-panel notice-card">
+        <div class="notice-badge medium">Notice</div>
+        <div class="notice-info">
+          <p style="font-size:1.1rem; color:#FFF; line-height:1.5;">Registration for monsoon Gau Seva voluntarism now open. Assist in organizing cattle feed distribution and daily bathing Pujas.</p>
+          <div class="notice-time">Posted on: May 18, 2026 ✦ Gau Shala Trust</div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Majestic Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3>MOTA <span>MANDIR</span></h3>
+        <p>A serene sacred refuge devoted to preservation, community service, spiritual learning, and the glorious live adoration of the infinite Divine.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="YouTube">YT</a>
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="WhatsApp">WA</a>
+        </div>
+      </div>
+      
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/about.html">About Temple</a></li>
+          <li><a href="/live.html">Live Aarti</a></li>
+          <li><a href="/donate.html">Offer Seva</a></li>
+          <li><a href="/events.html">Holy Calendar</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Spiritual Programs</h4>
+        <ul>
+          <li><a href="/darshan.html">Daily Darshan</a></li>
+          <li><a href="/volunteer.html">Seva Registration</a></li>
+          <li><a href="/gallery.html">Media Gallery</a></li>
+          <li><a href="/contact.html">Temple Contact</a></li>
+          <li><a href="/admin/index.html">Admin Login</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>Stay Connected</h4>
+        <p>Subscribe to receive holy updates, festive calendars, and special notices directly.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed to holy updates!'); this.reset();">
+          <input type="email" placeholder="Your Email Address" required>
+          <button type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2026 Shri Mota Mandir Trust. All Spiritual Rights Reserved.</p>
+      <p>Cinematic Design with Pure Saffron Devotion</p>
+    </div>
+  </footer>
+
+  <!-- Core Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/core.js"></script>
+  
+  <!-- Notice Ticker script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('notice-board-container');
+
+      API.getAnnouncements().then(res => {
+        if (res.success && res.data.length > 0) {
+          container.innerHTML = '';
+          
+          res.data.forEach(ann => {
+            const card = document.createElement('div');
+            card.className = 'glass-panel notice-card';
+            
+            const badgeLabel = ann.priority === 'high' ? 'High Priority' : (ann.priority === 'medium' ? 'Notice' : 'Update');
+            const d = new Date(ann.createdAt);
+            const dateStr = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+            card.innerHTML = `
+              <div class="notice-badge ${ann.priority}">${badgeLabel}</div>
+              <div class="notice-info">
+                <p style="font-size:1.1rem; color:#FFF; line-height:1.5;">${ann.text}</p>
+                <div class="notice-time">Posted on: ${dateStr} ✦ Administrative Office</div>
+              </div>
+            `;
+            container.appendChild(card);
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

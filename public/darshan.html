@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Darshan — Receive Morning Blessings Online</title>
+  <meta name="description" content="Obtain sacred daily Darshan, read morning spiritual verses, explore prasad offerings, and download high-resolution deity images directly.">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+
+  <!-- Glassmorphic Header Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/index.html" class="nav-logo">
+        <svg width="32" height="32" viewBox="0 0 24 24">
+          <path d="M12 2L2 22h20L12 2zm0 4l6.5 13h-13L12 6zm-1 8h2v2h-2v-2zm0-4h2v3h-2v-3z"/>
+        </svg>
+        MOTA <span>MANDIR</span>
+      </a>
+      
+      <button class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      
+      <ul class="nav-links">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/live.html">Live Aarti</a></li>
+        <li><a href="/darshan.html" class="active">Daily Darshan</a></li>
+        <li><a href="/events.html">Festivals</a></li>
+        <li><a href="/gallery.html">Gallery</a></li>
+        <li><a href="/volunteer.html">Seva Registration</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/donate.html" class="nav-cta">Donate Now</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Cinematic Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <h1>Sacred Daily Darshan</h1>
+      <p>Obtain today's early morning blessings. View elegant daily decorations, read motivating Vedic quotes, and download sacred deity pictures.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <!-- Darshan layout card -->
+    <div class="darshan-container">
+      <div class="glass-panel darshan-card">
+        
+        <!-- Large high quality deity frame -->
+        <div class="darshan-frame">
+          <img id="darshan-image-node" src="https://images.unsplash.com/photo-1608976328267-e673d3ec06ce?auto=format&fit=crop&w=1200&q=80" alt="Daily deity ornament decoration">
+        </div>
+        
+        <!-- Quotes and offerings panel -->
+        <div class="darshan-quote-box">
+          <p class="darshan-quote" id="darshan-quote-node">"May the divine grace of Lord Shri Krishna bring eternal light, joy, and spiritual wisdom to your hearts."</p>
+          
+          <div style="display:flex; justify-content:center; margin-bottom:1.5rem;">
+            <div class="darshan-prasad">
+              <strong>Today's Holy Prasad:</strong> <span id="darshan-prasad-node">Panchamrit & Sweet Kheer</span>
+            </div>
+          </div>
+          
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:2rem;" id="darshan-date-node">Darshan Date: May 21, 2026</p>
+          
+          <!-- Actions footer buttons (like, download, share) -->
+          <div class="darshan-actions">
+            
+            <button class="darshan-btn" id="darshan-like-btn">
+              <span id="like-icon">❤️</span> <span id="like-text">Like (108)</span>
+            </button>
+            
+            <button class="darshan-btn" id="darshan-download-btn">
+              <span>📥</span> Download Image
+            </button>
+            
+            <button class="darshan-btn" id="darshan-share-btn">
+              <span>🔗</span> Share Blessings
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Majestic Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3>MOTA <span>MANDIR</span></h3>
+        <p>A serene sacred refuge devoted to preservation, community service, spiritual learning, and the glorious live adoration of the infinite Divine.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="YouTube">YT</a>
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="WhatsApp">WA</a>
+        </div>
+      </div>
+      
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/about.html">About Temple</a></li>
+          <li><a href="/live.html">Live Aarti</a></li>
+          <li><a href="/donate.html">Offer Seva</a></li>
+          <li><a href="/events.html">Holy Calendar</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Spiritual Programs</h4>
+        <ul>
+          <li><a href="/darshan.html">Daily Darshan</a></li>
+          <li><a href="/volunteer.html">Seva Registration</a></li>
+          <li><a href="/gallery.html">Media Gallery</a></li>
+          <li><a href="/contact.html">Temple Contact</a></li>
+          <li><a href="/admin/index.html">Admin Login</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>Stay Connected</h4>
+        <p>Subscribe to receive holy updates, festive calendars, and special notices directly.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed to holy updates!'); this.reset();">
+          <input type="email" placeholder="Your Email Address" required>
+          <button type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2026 Shri Mota Mandir Trust. All Spiritual Rights Reserved.</p>
+      <p>Cinematic Design with Pure Saffron Devotion</p>
+    </div>
+  </footer>
+
+  <!-- Core Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/core.js"></script>
+
+  <!-- Daily Darshan Interactive script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const imgNode = document.getElementById('darshan-image-node');
+      const quoteNode = document.getElementById('darshan-quote-node');
+      const prasadNode = document.getElementById('darshan-prasad-node');
+      const dateNode = document.getElementById('darshan-date-node');
+      
+      const likeBtn = document.getElementById('darshan-like-btn');
+      const likeText = document.getElementById('like-text');
+      const downloadBtn = document.getElementById('darshan-download-btn');
+      const shareBtn = document.getElementById('darshan-share-btn');
+
+      let currentDarshanId = 'placeholder';
+      let hasLiked = false;
+
+      // 1. Fetch today's Darshan details
+      API.getTodayDarshan().then(res => {
+        if (res.success && res.data) {
+          imgNode.src = res.data.imageUrl;
+          quoteNode.innerText = `"${res.data.quote}"`;
+          prasadNode.innerText = res.data.prasadDescription || 'Makhana Panchamrit Prasad';
+          
+          const d = new Date(res.data.createdAt);
+          dateNode.innerText = `Darshan Date: ${d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}`;
+          
+          currentDarshanId = res.data._id || 'placeholder';
+          likeText.innerText = `Like (${res.data.likes})`;
+
+          // Restore previously liked items
+          if (localStorage.getItem(`darshan_liked_${currentDarshanId}`) === 'true') {
+            likeBtn.classList.add('liked');
+            hasLiked = true;
+          }
+        }
+      });
+
+      // 2. Increment active likes
+      likeBtn.addEventListener('click', () => {
+        if (hasLiked) return; // Prevent multiple likes locally
+        
+        API.likeDarshan(currentDarshanId).then(res => {
+          if (res.success) {
+            likeText.innerText = `Liked (${res.likes})`;
+            likeBtn.classList.add('liked');
+            hasLiked = true;
+            localStorage.setItem(`darshan_liked_${currentDarshanId}`, 'true');
+          }
+        });
+      });
+
+      // 3. High quality image downloader (CORS safe)
+      downloadBtn.addEventListener('click', () => {
+        const link = document.createElement('a');
+        link.href = imgNode.src;
+        link.download = `MotaMandir_Darshan_${new Date().toISOString().slice(0, 10)}.jpg`;
+        // CrossOrigin safe browser trigger
+        link.target = '_blank';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      });
+
+      // 4. Integrated sharing buttons
+      shareBtn.addEventListener('click', () => {
+        const shareData = {
+          title: 'Daily Darshan Blessings — Mota Mandir',
+          text: `Receive today's beautiful blessings, Prasad offering, and holy verse: "${quoteNode.innerText}"`,
+          url: window.location.href
+        };
+
+        if (navigator.share) {
+          navigator.share(shareData)
+            .then(() => console.log('Successfully shared'))
+            .catch(err => console.log('Error sharing:', err));
+        } else {
+          // Web API share fallback: copy page link
+          navigator.clipboard.writeText(window.location.href);
+          alert('Holy blessings page link copied to clipboard! Share it on WhatsApp or social media.');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Aarti — Experience Real-time Temple Devotions</title>
+  <meta name="description" content="Join our live spiritual sessions. Watch direct real-time broadcast of Shri Mota Mandir morning Aarti and evening Bhajans directly from your home.">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+
+  <!-- Glassmorphic Header Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/index.html" class="nav-logo">
+        <svg width="32" height="32" viewBox="0 0 24 24">
+          <path d="M12 2L2 22h20L12 2zm0 4l6.5 13h-13L12 6zm-1 8h2v2h-2v-2zm0-4h2v3h-2v-3z"/>
+        </svg>
+        MOTA <span>MANDIR</span>
+      </a>
+      
+      <button class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      
+      <ul class="nav-links">
+        <li><a href="/index.html">Home</a></li>
+        <li><a href="/about.html">About</a></li>
+        <li><a href="/live.html" class="active">Live Aarti</a></li>
+        <li><a href="/darshan.html">Daily Darshan</a></li>
+        <li><a href="/events.html">Festivals</a></li>
+        <li><a href="/gallery.html">Gallery</a></li>
+        <li><a href="/volunteer.html">Seva Registration</a></li>
+        <li><a href="/contact.html">Contact</a></li>
+        <li><a href="/donate.html" class="nav-cta">Donate Now</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Cinematic Page Header -->
+  <header class="page-header">
+    <div class="container">
+      <div class="live-badge-glow" id="header-live-badge" style="display:none; margin-bottom:1rem;">LIVE NOW</div>
+      <h1>Virtual Sanctum Threshold</h1>
+      <p>Bridging physical distances. Watch evening prayers, dynamic abhishek, and real-time Aarti from the main temple complex.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <!-- Live Layout (2.5fr player, 1fr chat) -->
+    <div class="live-layout">
+      
+      <!-- Video Player Block -->
+      <div>
+        <div class="video-frame-container">
+          <div class="aspect-ratio-wrapper">
+            <!-- Iframe starts as hidden/empty, filled dynamically -->
+            <iframe id="live-player" src="" allowfullscreen allow="autoplay"></iframe>
+            
+            <!-- Inactive Broadcast Cover Poster -->
+            <div class="live-fallback" id="player-fallback-cover">
+              <span class="live-fallback-icon">🕉️</span>
+              <h3 style="color:#FFF; font-size:1.8rem; margin-bottom:0.5rem; font-family:var(--font-display);">Broadcast Currently Offline</h3>
+              <p style="max-width:500px; margin-bottom:1.5rem; font-size:0.95rem;">Join us daily for morning Mangala Aarti (05:30 AM) and evening Sandhya Aarti (06:30 PM). Sign up to receive email notifications when we go live.</p>
+              <div style="display:flex; gap:1rem;">
+                <a href="/darshan.html" class="btn-primary">View Daily Darshan</a>
+                <a href="/events.html" class="btn-secondary">Check Holy Calendar</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Live Video Header details -->
+        <div class="live-stream-header">
+          <h2 id="live-stream-title">Daily Aarti & Bhajan Congregation</h2>
+          <p id="live-stream-desc" style="color:var(--text-muted); font-size:0.95rem; line-height:1.6; margin-top:0.5rem;">Join our holy sangha. Recite ancient Sanskrit prayers, absorb serene visual abhishek, and dedicate your thoughts to the divine energy.</p>
+        </div>
+      </div>
+
+      <!-- Immersive Simulated Live Chat Panel -->
+      <div class="glass-panel live-chat-panel" style="padding:0;">
+        <div class="live-chat-header">
+          <span>Holy Congregation Chat</span>
+          <span style="font-size:0.8rem; display:flex; align-items:center; gap:5px; color:var(--text-muted);" id="chat-counter">
+            <span style="width:6px; height:6px; background:#10B981; border-radius:50%;"></span>
+            108 Active
+          </span>
+        </div>
+        
+        <!-- Message list scrolling box -->
+        <div class="live-chat-messages" id="chat-messages-container">
+          <!-- Seeded dynamic chats -->
+          <div class="chat-bubble"><strong>Rajesh K.</strong> <span>Hari Om! Blessed evening darshan. 🙏</span></div>
+          <div class="chat-bubble"><strong>Suman Sharma</strong> <span>Jai Shri Krishna! Visuals look beautiful from Pune. ✨</span></div>
+          <div class="chat-bubble"><strong>Amit Patel</strong> <span>Peaceful melodies. Har Har Mahadev. 📿</span></div>
+          <div class="chat-bubble"><strong>Meera Das</strong> <span>Beautiful aarti. Pranam to the Swami.</span></div>
+        </div>
+        
+        <!-- Input panel bar -->
+        <div class="live-chat-input-bar">
+          <input type="text" id="chat-user-input" placeholder="Type a message or chant..." maxlength="100">
+          <button id="send-chat-btn" aria-label="Send Message">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Majestic Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h3>MOTA <span>MANDIR</span></h3>
+        <p>A serene sacred refuge devoted to preservation, community service, spiritual learning, and the glorious live adoration of the infinite Divine.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="Facebook">FB</a>
+          <a href="#" aria-label="YouTube">YT</a>
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="WhatsApp">WA</a>
+        </div>
+      </div>
+      
+      <div class="footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="/index.html">Home</a></li>
+          <li><a href="/about.html">About Temple</a></li>
+          <li><a href="/live.html">Live Aarti</a></li>
+          <li><a href="/donate.html">Offer Seva</a></li>
+          <li><a href="/events.html">Holy Calendar</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links">
+        <h4>Spiritual Programs</h4>
+        <ul>
+          <li><a href="/darshan.html">Daily Darshan</a></li>
+          <li><a href="/volunteer.html">Seva Registration</a></li>
+          <li><a href="/gallery.html">Media Gallery</a></li>
+          <li><a href="/contact.html">Temple Contact</a></li>
+          <li><a href="/admin/index.html">Admin Login</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-newsletter">
+        <h4>Stay Connected</h4>
+        <p>Subscribe to receive holy updates, festive calendars, and special notices directly.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed to holy updates!'); this.reset();">
+          <input type="email" placeholder="Your Email Address" required>
+          <button type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2026 Shri Mota Mandir Trust. All Spiritual Rights Reserved.</p>
+      <p>Cinematic Design with Pure Saffron Devotion</p>
+    </div>
+  </footer>
+
+  <!-- Core Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/core.js"></script>
+  
+  <!-- Live Aarti Logic -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const player = document.getElementById('live-player');
+      const fallback = document.getElementById('player-fallback-cover');
+      const liveBadge = document.getElementById('header-live-badge');
+      const chatMessages = document.getElementById('chat-messages-container');
+      const chatInput = document.getElementById('chat-user-input');
+      const sendBtn = document.getElementById('send-chat-btn');
+      
+      let isLiveActive = false;
+
+      // 1. Dynamic live stream API polling (every 10 seconds auto-refresh)
+      function pollLiveStatus() {
+        API.getLiveStream().then(res => {
+          if (res.success && res.data) {
+            document.getElementById('live-stream-title').innerText = res.data.title;
+            document.getElementById('live-stream-desc').innerText = res.data.description || 'Live Daily Aarti & Satsang broadcast.';
+            
+            // Check active flags
+            if (res.data.isActive) {
+              isLiveActive = true;
+              fallback.style.display = 'none';
+              liveBadge.style.display = 'inline-flex';
+              
+              // Load iframe source URL securely using YouTube embed parameters
+              const targetEmbed = `https://www.youtube.com/embed/${res.data.youtubeId}?autoplay=1&mute=1`;
+              if (player.src !== targetEmbed) {
+                player.src = targetEmbed;
+              }
+            } else {
+              isLiveActive = false;
+              fallback.style.display = 'flex';
+              liveBadge.style.display = 'none';
+              player.src = '';
+            }
+          }
+        });
+      }
+
+      // Initial Call
+      pollLiveStatus();
+      // Poll every 10 seconds
+      setInterval(pollLiveStatus, 10000);
+
+      // 2. High-End Simulated Interactive Chat Actions
+      const devotionalPhrases = [
+        "Om Namah Shivaya! 🔱",
+        "Jai Shri Ram! 🙏",
+        "Radhe Radhe! Govinda Gopal.",
+        "Beautiful Aarti, thank you for broadcasting.",
+        "Peaceful chants. Peace to all living beings. 🌍",
+        "Jai Ho! Blessed to connect today.",
+        "Aarti timings are so precise. Thank you trust team.",
+        "Chanting along from California!",
+        "Har Har Gange! 🌊"
+      ];
+      
+      const randomNames = [
+        "Sunita Patel", "Devendra Singh", "Neha Joshi", "Vikram Rathore", 
+        "Priyanka Sen", "Nikhil Vyas", "Ananya Rao", "Rohan Mehta", "Sanjay Bhat"
+      ];
+
+      // Insert dynamic simulated chats periodically
+      setInterval(() => {
+        if (!isLiveActive) return; // Only populate active chats when live broadcast is ongoing
+        
+        const randomName = randomNames[Math.floor(Math.random() * randomNames.length)];
+        const randomPhrase = devotionalPhrases[Math.floor(Math.random() * devotionalPhrases.length)];
+        
+        appendChatMessage(randomName, randomPhrase);
+      }, 5000);
+
+      function appendChatMessage(name, text) {
+        const bubble = document.createElement('div');
+        bubble.className = 'chat-bubble';
+        bubble.innerHTML = `<strong>${name}</strong> <span>${text}</span>`;
+        
+        chatMessages.appendChild(bubble);
+        
+        // Auto scroll to bottom
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      // User Message Submission
+      function handleUserSend() {
+        const msg = chatInput.value.trim();
+        if (!msg) return;
+
+        // Retrieve local user nickname or use general term
+        const nickname = localStorage.getItem('chatNickname') || 'Guest Pilgrim';
+        appendChatMessage(nickname, msg);
+        
+        chatInput.value = '';
+      }
+
+      sendBtn.addEventListener('click', handleUserSend);
+      chatInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          handleUserSend();
+        }
+      });
+
+      // Let user configure a permanent Chat Nickname on first chat focus
+      chatInput.addEventListener('focus', () => {
+        if (!localStorage.getItem('chatNickname')) {
+          const name = prompt("Please enter your name for the congregation chat:", "Guest Pilgrim");
+          if (name && name.trim()) {
+            localStorage.setItem('chatNickname', name.trim().slice(0, 15));
+          }
+        }
+      }, { once: true });
+    });
+  </script>
+</body>
+</html>

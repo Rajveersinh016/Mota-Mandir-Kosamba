@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal Login — Shri Mota Mandir</title>
+  <meta name="description" content="Secure administrative login gateway for the Shri Mota Mandir virtual dashboard systems.">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <style>
+    /* Inline adjustment for admin logo center alignment */
+    .admin-logo-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 2rem;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: #FFF;
+      text-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+    }
+    .admin-logo-center span {
+      color: var(--primary-saffron);
+    }
+    .admin-logo-center svg {
+      fill: var(--primary-gold);
+      filter: drop-shadow(0 0 5px rgba(245, 158, 11, 0.5));
+      margin-bottom: 10px;
+    }
+    #error-banner {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid #EF4444;
+      color: #EF4444;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      font-size: 0.85rem;
+      font-family: var(--font-alt);
+      display: none;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="admin-login-container">
+    <div class="admin-login-box glass-panel">
+      
+      <!-- Center Aligned Logo -->
+      <a href="/index.html" class="admin-logo-center">
+        <svg width="48" height="48" viewBox="0 0 24 24">
+          <path d="M12 2L2 22h20L12 2zm0 4l6.5 13h-13L12 6zm-1 8h2v2h-2v-2zm0-4h2v3h-2v-3z"/>
+        </svg>
+        MOTA <span>MANDIR</span>
+      </a>
+
+      <h2 style="font-size: 1.8rem; color: var(--primary-gold); margin-bottom: 0.5rem; text-align: center;">Admin Control Login</h2>
+      <p style="font-size: 0.85rem; color: var(--text-muted); text-align: center; margin-bottom: 2rem; font-family: var(--font-alt);">
+        Authorized temple personnel only.
+      </p>
+
+      <!-- Error Notification Banner -->
+      <div id="error-banner"></div>
+
+      <!-- Credentials Form -->
+      <form class="donate-form-box" id="login-form">
+        <div class="form-group">
+          <label for="admin-email">Email Address</label>
+          <input type="email" id="admin-email" placeholder="admin@motamandir.org" required autocomplete="username">
+        </div>
+        
+        <div class="form-group">
+          <label for="admin-password">Secure Password</label>
+          <input type="password" id="admin-password" placeholder="••••••••••••" required autocomplete="current-password">
+        </div>
+        
+        <button type="submit" class="btn-primary" id="login-btn" style="margin-top: 1.5rem; width: 100%;">
+          Authenticate Session
+        </button>
+      </form>
+      
+      <p style="font-size: 0.75rem; text-align: center; margin-top: 2rem; color: var(--text-muted); font-family: var(--font-alt);">
+        Return to the <a href="/index.html" style="color: var(--primary-gold); text-decoration: none; font-weight: 600;">Public Sanctuary Home</a>
+      </p>
+
+    </div>
+  </div>
+
+  <!-- Core Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/core.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      // If token already exists, verify it and auto-redirect to dashboard
+      const token = localStorage.getItem('adminToken');
+      if (token) {
+        try {
+          const res = await API.verifyAdminToken(token);
+          if (res && res.success) {
+            window.location.href = '/admin/dashboard.html';
+            return;
+          }
+        } catch (e) {
+          localStorage.removeItem('adminToken');
+          localStorage.removeItem('adminEmail');
+        }
+      }
+
+      const loginForm = document.getElementById('login-form');
+      const errorBanner = document.getElementById('error-banner');
+      const loginBtn = document.getElementById('login-btn');
+
+      if (loginForm) {
+        loginForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          errorBanner.style.display = 'none';
+          loginBtn.innerText = 'Verifying Credentials...';
+          loginBtn.disabled = true;
+
+          const email = document.getElementById('admin-email').value;
+          const password = document.getElementById('admin-password').value;
+
+          try {
+            const data = await API.loginAdmin(email, password);
+            if (data && data.success && data.token) {
+              localStorage.setItem('adminToken', data.token);
+              localStorage.setItem('adminEmail', email);
+              window.location.href = '/admin/dashboard.html';
+            } else {
+              errorBanner.innerText = data.message || 'Invalid email or password combination.';
+              errorBanner.style.display = 'block';
+              loginBtn.innerText = 'Authenticate Session';
+              loginBtn.disabled = false;
+            }
+          } catch (err) {
+            console.error(err);
+            errorBanner.innerText = 'Server authentication request timed out. Please try again.';
+            errorBanner.style.display = 'block';
+            loginBtn.innerText = 'Authenticate Session';
+            loginBtn.disabled = false;
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
